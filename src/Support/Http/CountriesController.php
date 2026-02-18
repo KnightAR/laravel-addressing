@@ -17,9 +17,7 @@ class CountriesController extends Controller
 
 		return new JsonResponse([
 			'label' => 'Countries',
-			'options' => $countries->map(static function(Country $country) {
-				return $country->getName();
-			})->toArray(),
+			'options' => $countries->map(static fn(Country $country) => $country->getName())->toArray(),
 		], 200);
 	}
 }

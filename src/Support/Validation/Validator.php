@@ -17,12 +17,9 @@ use Illuminate\Validation\Validator as BaseValidator;
 
 class Validator
 {
-	protected LaravelAddressing $addressing;
-	
-	public function __construct(LaravelAddressing $addressing)
-	{
-		$this->addressing = $addressing;
-	}
+	public function __construct(protected LaravelAddressing $addressing)
+    {
+    }
 
 	/**
 	 * Validate that the input is a country code.
@@ -33,7 +30,7 @@ class Validator
 	 */
 	public function countryCode($attribute, $value): bool
 	{
-		return (new CountryCodeRule($this->addressing))->passes($attribute, $value);
+		return new CountryCodeRule($this->addressing)->passes($attribute, $value);
 	}
 
 	/**
@@ -45,7 +42,7 @@ class Validator
 	 */
 	public function countryName($attribute, $value): bool
 	{
-		return (new CountryNameRule($this->addressing))->passes($attribute, $value);
+		return new CountryNameRule($this->addressing)->passes($attribute, $value);
 	}
 
 	/**
@@ -57,7 +54,7 @@ class Validator
 	 */
 	public function looseCountry($attribute, $value): bool
 	{
-		return (new LooseCountryRule($this->addressing))->passes($attribute, $value);
+		return new LooseCountryRule($this->addressing)->passes($attribute, $value);
 	}
 
 	/**
@@ -75,7 +72,7 @@ class Validator
 			return false;
 		}
 
-		return (new AdministrativeAreaCodeRule($country))->passes($attribute, $value);
+		return new AdministrativeAreaCodeRule($country)->passes($attribute, $value);
 	}
 
 	/**
@@ -93,7 +90,7 @@ class Validator
 			return false;
 		}
 
-		return (new AdministrativeAreaNameRule($country))->passes($attribute, $value);
+		return new AdministrativeAreaNameRule($country)->passes($attribute, $value);
 	}
 
 	/**
@@ -111,7 +108,7 @@ class Validator
 			return false;
 		}
 
-		return (new LooseAdministrativeAreaRule($country))->passes($attribute, $value);
+		return new LooseAdministrativeAreaRule($country)->passes($attribute, $value);
 	}
 
 	/**
@@ -131,7 +128,7 @@ class Validator
 
 		$administrative_area = $this->loadAdministrativeAreaFromValidationData($country, $parameters, $validator);
 
-		return (new PostalCodeRule($country, $administrative_area))->passes($attribute, $value);
+		return new PostalCodeRule($country, $administrative_area)->passes($attribute, $value);
 	}
 
 	/**

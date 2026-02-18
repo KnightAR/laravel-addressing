@@ -22,7 +22,7 @@
 		}
 	],
 	"require": {
-		"php": ">=7.4",
+		"php": ">=8.4",
 		"illuminate/contracts": "^v7|^8|^9|^10|^11|^12|dev-master",
 		"illuminate/support": "^v7|^8|^9|^10|^11|^12|dev-master",
 		"illuminate/http": "^v7|^8|^9|^10|^11|^12|dev-master",
@@ -37,7 +37,8 @@
 		"ext-json": "*",
 		"phpunit/phpunit": "^9.5|^10",
 		"orchestra/testbench": "^5.20|^6.24|^7.10|^8|9.x-dev|10.x-dev|dev-master",
-		"friendsofphp/php-cs-fixer": "^3.0"
+		"friendsofphp/php-cs-fixer": "^3.0",
+		"rector/rector": "^2.3"
 	},
 	"autoload": {
 		"psr-4": {

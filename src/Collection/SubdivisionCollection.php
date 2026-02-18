@@ -45,22 +45,26 @@ class SubdivisionCollection extends Collection
 	/**
 	 * @return \Galahad\LaravelAddressing\Entity\Subdivision[]
 	 */
-	public function all(): array
+	#[\Override]
+    public function all(): array
 	{
 		return parent::all();
 	}
 
-	public function get($key, $default = null): ?Subdivision
+	#[\Override]
+    public function get($key, $default = null): ?Subdivision
 	{
 		return parent::get($key, $default);
 	}
 
-	public function keys(): Collection
+	#[\Override]
+    public function keys(): Collection
 	{
 		return new Collection(array_keys($this->items));
 	}
 
-	public function last(callable $callback = null, $default = null): ?Subdivision
+	#[\Override]
+    public function last(?callable $callback = null, $default = null): ?Subdivision
 	{
 		return parent::last($callback, $default);
 	}
@@ -69,7 +73,8 @@ class SubdivisionCollection extends Collection
 	 * @param int $count
 	 * @return \Galahad\LaravelAddressing\Entity\Subdivision|\Galahad\LaravelAddressing\Entity\Subdivision[]|\Galahad\LaravelAddressing\Collection\SubdivisionCollection|null
 	 */
-	public function pop($count = 1)
+	#[\Override]
+    public function pop($count = 1)
 	{
 		return parent::pop($count);
 	}
@@ -79,12 +84,14 @@ class SubdivisionCollection extends Collection
 	 * @param null $key
 	 * @return \Galahad\LaravelAddressing\Collection\SubdivisionCollection
 	 */
-	public function prepend($value, $key = null): self
+	#[\Override]
+    public function prepend($value, $key = null): self
 	{
 		return parent::prepend($value, $key);
 	}
 
-	public function pull($key, $default = null): ?Subdivision
+	#[\Override]
+    public function pull($key, $default = null): ?Subdivision
 	{
 		return parent::pull($key, $default);
 	}
@@ -94,7 +101,8 @@ class SubdivisionCollection extends Collection
 	 * @param Subdivision $value
 	 * @return \Galahad\LaravelAddressing\Collection\SubdivisionCollection
 	 */
-	public function put($key, $value): self
+	#[\Override]
+    public function put($key, $value): self
 	{
 		return parent::put($key, $value);
 	}
@@ -102,19 +110,19 @@ class SubdivisionCollection extends Collection
 	/**
 	 * @return \Galahad\LaravelAddressing\Entity\Subdivision[]
 	 */
-	public function toArray(): array
+	#[\Override]
+    public function toArray(): array
 	{
 		return parent::toArray();
 	}
 
 	public function toSelectArray(): array
 	{
-		return $this->mapWithKeys(static function(Subdivision $subdivision) {
-			return [$subdivision->getCode() => $subdivision->getName()];
-		})->toArray();
+		return $this->mapWithKeys(static fn(Subdivision $subdivision) => [$subdivision->getCode() => $subdivision->getName()])->toArray();
 	}
 
-	public function offsetGet($key): ?Subdivision
+	#[\Override]
+    public function offsetGet($key): ?Subdivision
 	{
 		return parent::offsetGet($key);
 	}
@@ -123,7 +131,8 @@ class SubdivisionCollection extends Collection
 	 * @param mixed $key
 	 * @param \Galahad\LaravelAddressing\Entity\Subdivision $value
 	 */
-	public function offsetSet($key, $value): void
+	#[\Override]
+    public function offsetSet($key, $value): void
 	{
 		parent::offsetSet($key, $value);
 	}

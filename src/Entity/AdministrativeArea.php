@@ -13,12 +13,14 @@ class AdministrativeArea extends Subdivision
 		parent::__construct($country, $subdivision);
 	}
 
-	public function getParent(): ?Subdivision
+	#[\Override]
+    public function getParent(): ?Subdivision
 	{
 		return null;
 	}
 
-	public function is(Subdivision $subdivision = null): bool
+	#[\Override]
+    public function is(?Subdivision $subdivision = null): bool
 	{
 		if (! ($subdivision instanceof self)) {
 			return false;

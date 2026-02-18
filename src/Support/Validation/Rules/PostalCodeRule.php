@@ -26,7 +26,7 @@ class PostalCodeRule implements Rule
 	 * @param \Galahad\LaravelAddressing\Entity\Country $country
 	 * @param \Galahad\LaravelAddressing\Entity\Subdivision|null $administrative_area
 	 */
-	public function __construct(Country $country, Subdivision $administrative_area = null)
+	public function __construct(Country $country, ?Subdivision $administrative_area = null)
 	{
 		$this->country = $country;
 		$this->administrative_area = $administrative_area;
@@ -39,7 +39,7 @@ class PostalCodeRule implements Rule
 	{
 		try {
 			$value = (string) $value;
-		} catch (Throwable $exception) {
+		} catch (Throwable) {
 			return false;
 		}
 

@@ -15,34 +15,17 @@ class LaravelAddressing
 {
 	use Macroable;
 	
-	protected string $locale;
-	
-	protected string $fallback_locale;
-	
-	protected CountryRepositoryInterface $country_repository;
-	
-	protected SubdivisionRepositoryInterface $subdivision_repository;
-	
-	protected AddressFormatRepositoryInterface $address_format_repository;
-	
 	protected CountryCollection $countries;
 	
 	protected bool $all_countries_loaded = false;
 	
 	public function __construct(
-		CountryRepositoryInterface $country_repository,
-		SubdivisionRepositoryInterface $subdivision_repository,
-		AddressFormatRepositoryInterface $address_format_repository,
-		string $locale = 'en',
-		string $fallback_locale = 'en'
+		protected CountryRepositoryInterface $country_repository,
+		protected SubdivisionRepositoryInterface $subdivision_repository,
+		protected AddressFormatRepositoryInterface $address_format_repository,
+		protected string $locale = 'en',
+		protected string $fallback_locale = 'en'
 	) {
-		$this->country_repository = $country_repository;
-		$this->subdivision_repository = $subdivision_repository;
-		$this->address_format_repository = $address_format_repository;
-
-		$this->locale = $locale;
-		$this->fallback_locale = $fallback_locale;
-
 		$this->countries = new CountryCollection();
 	}
 
@@ -66,7 +49,7 @@ class LaravelAddressing
 					$this->subdivision_repository,
 					$this->address_format_repository
 				));
-			} catch (UnknownCountryException $exception) {
+			} catch (UnknownCountryException) {
 			}
 		}
 

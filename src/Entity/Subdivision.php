@@ -25,22 +25,11 @@ class Subdivision
 {
 	use DecoratesEntity;
 	
-	protected BaseSubdivision $subdivision;
-	
-	protected Country $country;
-	
-	protected ?Subdivision $parent = null;
-	
 	protected ?SubdivisionCollection $children = null;
 
-	public function __construct(Country $country, BaseSubdivision $subdivision, self $parent = null)
-	{
-		$this->subdivision = $subdivision;
-
-		// parent is loaded, children is lazy loaded
-		$this->country = $country;
-		$this->parent = $parent;
-	}
+	public function __construct(protected Country $country, protected BaseSubdivision $subdivision, protected ?Subdivision $parent = null)
+    {
+    }
 
 	public function getCountry(): Country
 	{
@@ -84,7 +73,7 @@ class Subdivision
 		return $this->children;
 	}
 
-	public function is(self $subdivision = null): bool
+	public function is(?self $subdivision = null): bool
 	{
 		if (null === $subdivision) {
 			return false;

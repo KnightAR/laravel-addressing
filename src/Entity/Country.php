@@ -24,25 +24,13 @@ class Country
 {
 	use DecoratesEntity;
 	
-	protected BaseCountry $country;
-	
-	protected SubdivisionRepositoryInterface $subdivision_repository;
-	
-	protected AddressFormatRepositoryInterface $address_format_repository;
-	
 	protected ?AdministrativeAreaCollection $administrative_areas = null;
 	
 	protected ?AddressFormat $address_format = null;
 	
-	public function __construct(
-		BaseCountry $country,
-		SubdivisionRepositoryInterface $subdivision_repository,
-		AddressFormatRepositoryInterface $address_format_repository
-	) {
-		$this->country = $country;
-		$this->subdivision_repository = $subdivision_repository;
-		$this->address_format_repository = $address_format_repository;
-	}
+	public function __construct(protected BaseCountry $country, protected SubdivisionRepositoryInterface $subdivision_repository, protected AddressFormatRepositoryInterface $address_format_repository)
+    {
+    }
 	
 	public function addressFormat(): AddressFormat
 	{
@@ -112,7 +100,7 @@ class Country
 		return $this->administrativeArea($input) ?? $this->administrativeAreaByName($input);
 	}
 
-	public function is(self $country = null): bool
+	public function is(?self $country = null): bool
 	{
 		if (null === $country) {
 			return false;

@@ -32,7 +32,8 @@ class AddressingServiceProvider extends ServiceProvider
 		}
 	}
 
-	public function register(): void
+	#[\Override]
+    public function register(): void
 	{
 		$this->mergeConfigFrom(__DIR__.'/../../config/addressing.php', 'addressing');
 
@@ -79,14 +80,14 @@ class AddressingServiceProvider extends ServiceProvider
 
 			$prefix = $config->get('addressing.routes.prefix', 'galahad/addressing');
 
-			$router->group(compact('prefix'), static function(Registrar $route) {
+			$router->group(compact('prefix'), static function(Registrar $route): void {
 				$route->get('/countries', CountriesController::class)
 					->name('galahad.addressing.countries');
 
 				$route->get('/countries/{country_code}/administrative-areas', AdministrativeAreasController::class)
 					->name('galahad.addressing.administrative-areas');
 			});
-		} catch (BindingResolutionException $exception) {
+		} catch (BindingResolutionException) {
 			// Skip routes if no router exists
 		}
 	}
@@ -96,18 +97,18 @@ class AddressingServiceProvider extends ServiceProvider
 	 */
 	protected function registerValidators(): void
 	{
-		$this->app->resolving(Factory::class, static function(Factory $validation_factory, Container $app) {
+		$this->app->resolving(Factory::class, static function(Factory $validation_factory, Container $app): void {
 			$validator = new Validator($app->make(LaravelAddressing::class));
 
-			$validation_factory->extend('country', Closure::fromCallable([$validator, 'looseCountry']));
-			$validation_factory->extend('country_code', Closure::fromCallable([$validator, 'countryCode']));
-			$validation_factory->extend('country_name', Closure::fromCallable([$validator, 'countryName']));
+			$validation_factory->extend('country', $validator->looseCountry(...));
+			$validation_factory->extend('country_code', $validator->countryCode(...));
+			$validation_factory->extend('country_name', $validator->countryName(...));
 
-			$validation_factory->extend('administrative_area', Closure::fromCallable([$validator, 'looseAdministrativeArea']));
-			$validation_factory->extend('administrative_area_code', Closure::fromCallable([$validator, 'administrativeArea']));
-			$validation_factory->extend('administrative_area_name', Closure::fromCallable([$validator, 'administrativeAreaName']));
+			$validation_factory->extend('administrative_area', $validator->looseAdministrativeArea(...));
+			$validation_factory->extend('administrative_area_code', $validator->administrativeArea(...));
+			$validation_factory->extend('administrative_area_name', $validator->administrativeAreaName(...));
 
-			$validation_factory->extend('postal_code', Closure::fromCallable([$validator, 'postalCode']));
+			$validation_factory->extend('postal_code', $validator->postalCode(...));
 		});
 	}
 }

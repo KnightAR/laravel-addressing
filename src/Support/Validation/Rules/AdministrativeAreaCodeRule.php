@@ -30,7 +30,7 @@ class AdministrativeAreaCodeRule implements Rule
 	{
 		try {
 			$value = (string) $value;
-		} catch (Throwable $exception) {
+		} catch (Throwable) {
 			return false;
 		}
 
